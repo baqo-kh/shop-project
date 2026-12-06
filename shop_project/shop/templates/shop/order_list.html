@@ -1,0 +1,38 @@
+{% extends "shop/base.html" %}
+
+{% block title %}ჩემი შეკვეთები{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">ჩემი შეკვეთები</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>სტატუსი</th>
+            <th>პროდუქტები</th>
+            <th>ჯამი</th>
+            <th>თარიღი</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in page_obj %}
+            <tr>
+                <td><a href="{% url 'order_detail' order.pk %}">#{{ order.id }}</a></td>
+                <td><span class="badge bg-info">{{ order.get_status_display }}</span></td>
+                <td>
+                    {% for item in order.items.all %}
+                        {{ item.product.name }} ({{ item.quantity }}){% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+                <td>{{ order.total_price }} ₾</td>
+                <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5" class="text-muted">შეკვეთები არ გაქვთ.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% include "shop/pagination.html" %}
+{% endblock %}

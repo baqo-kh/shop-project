@@ -1,0 +1,14 @@
+{% extends "shop/base.html" %}
+{% block title %}კატეგორიის წაშლა{% endblock %}
+{% block content %}
+<h1 class="mb-4">დარწმუნებული ხართ, რომ გსურთ წაშლა?</h1>
+<p>კატეგორია: <strong>{{ category.name }}</strong></p>
+<div class="alert alert-warning">
+    ყურადღება: კატეგორიის წაშლისას წაიშლება მასში შემავალი ყველა პროდუქტიც ({{ category.products.count }}).
+</div>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">დიახ, წაშლა</button>
+    <a href="{% url 'category_detail' category.pk %}" class="btn btn-secondary">გაუქმება</a>
+</form>
+{% endblock %}

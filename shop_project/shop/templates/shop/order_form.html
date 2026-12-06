@@ -1,0 +1,21 @@
+{% extends "shop/base.html" %}
+{% block title %}შეკვეთის რედაქტირება{% endblock %}
+{% block content %}
+<h1 class="mb-4">შეკვეთა #{{ order.id }} — რედაქტირება</h1>
+<form method="post" class="w-50">
+    {% csrf_token %}
+    {% for item in order.items.all %}
+        <div class="mb-3">
+            <label class="form-label">{{ item.product.name }} — რაოდენობა</label>
+            <input type="number" name="quantity_{{ item.id }}" value="{{ item.quantity }}"
+                   min="1" max="{{ item.product.stock }}" class="form-control">
+        </div>
+    {% endfor %}
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="cancel_order" id="cancel_order">
+        <label class="form-check-label" for="cancel_order">შეკვეთის გაუქმება (სტატუსი → Cancelled)</label>
+    </div>
+    <button type="submit" class="btn btn-primary">შენახვა</button>
+    <a href="{% url 'order_detail' order.pk %}" class="btn btn-secondary">გაუქმება</a>
+</form>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "shop/base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h1>{{ product.name }}</h1>
+        <p class="text-muted">კატეგორია: {{ product.category.name }}</p>
+        <h3 class="fw-bold">{{ product.price }} ₾</h3>
+        <p>{{ product.description }}</p>
+
+        {% if product.is_available and product.stock > 0 %}
+            <span class="badge bg-success mb-3">ხელმისაწვდომია ({{ product.stock }})</span>
+        {% else %}
+            <span class="badge bg-secondary mb-3">არ არის ხელმისაწვდომი</span>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <div class="d-flex gap-2 mt-3">
+                <a href="{% url 'order_create' product.pk %}" class="btn btn-success">შეკვეთა</a>
+                <a href="{% url 'product_update' product.pk %}" class="btn btn-outline-primary">რედაქტირება</a>
+                <a href="{% url 'product_delete' product.pk %}" class="btn btn-outline-danger">წაშლა</a>
+            </div>
+        {% else %}
+            <p class="text-muted mt-3">შეკვეთისთვის გთხოვთ <a href="{% url 'login' %}">შეხვიდეთ სისტემაში</a>.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

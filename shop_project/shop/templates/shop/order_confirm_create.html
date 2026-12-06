@@ -1,0 +1,18 @@
+{% extends "shop/base.html" %}
+
+{% block title %}შეკვეთა — {{ product.name }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">შეკვეთის გაფორმება</h1>
+<p>პროდუქტი: <strong>{{ product.name }}</strong> — {{ product.price }} ₾</p>
+
+<form method="post" class="w-50">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">რაოდენობა</label>
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-success">შეკვეთის დადასტურება</button>
+    <a href="{% url 'product_detail' product.pk %}" class="btn btn-secondary">გაუქმება</a>
+</form>
+{% endblock %}
